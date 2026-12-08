@@ -8,16 +8,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./admin.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script defer src="./config.js"></script><script defer src="./admin.js"></script>
+<script defer src="./config.js"></script><script defer src="./api-client.js"></script><script defer src="./admin.js"></script>
 </head>
 <body>
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
     <img src="../assets/aknova-wordmark-white.svg" alt="AKNOVA Digital" class="login-logo">
     <div class="eyebrow">PRIVATE OWNER ACCESS</div><h1>Business Manager</h1>
-    <p>Sign in to manage your clients, projects and finances.</p>
-    <form id="loginForm"><label>Email address<input id="loginEmail" type="email" autocomplete="username" required placeholder="you@example.com"></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></label><button class="primary-btn" type="submit">Sign in <span>↗</span></button><div id="loginError" class="form-error" role="alert"></div></form>
+    <p>Your workspace is protected by Cloudflare Access. Sign in with your authorised AKNOVA owner email, then return here and refresh.</p>
+    <a id="accessLink" class="primary-btn" href="#" target="_blank" rel="noopener">Open secure owner sign-in <span>↗</span></a>
+    <div id="loginError" class="form-error" role="alert">Cloudflare setup is required before the dashboard can connect.</div>
+    <button id="retryAccess" class="light-btn" type="button">I've signed in — retry connection</button>
     <a class="back-link" href="../">← Back to AKNOVA website</a>
   </div>
 </div>
@@ -37,9 +38,12 @@
   <div class="sidebar-bottom"><div class="owner-chip"><div class="avatar">A</div><div><b>Owner account</b><small id="ownerEmail">Signed in</small></div></div><button id="logoutBtn" class="logout-btn">↪ Sign out</button></div>
 </aside>
 <main class="main">
-  <header class="topbar"><div><div class="eyebrow">AKNOVA DIGITAL / PRIVATE WORKSPACE</div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><span class="secure-pill">● Secure workspace</span><button class="mobile-menu" id="mobileMenu">☰</button></div></header>
+  <header class="topbar"><div><div class="eyebrow">AKNOVA DIGITAL / PRIVATE WORKSPACE</div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><span class="secure-pill">● Cloudflare protected</span><button class="mobile-menu" id="mobileMenu">☰</button></div></header>
   <section id="pageContent" class="content"></section>
 </main>
 </div>
 <div id="modalRoot"></div><div id="toast" class="toast" role="status"></div>
+<script>
+document.getElementById('retryAccess').addEventListener('click',()=>location.reload());
+</script>
 </body></html>
