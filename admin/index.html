@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#07172e">
+<title>Business Manager — AKNOVA Digital</title>
+<link rel="icon" href="../assets/aknova-symbol.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="./config.js"></script><script defer src="./admin.js"></script>
+</head>
+<body>
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <img src="../assets/aknova-wordmark-white.svg" alt="AKNOVA Digital" class="login-logo">
+    <div class="eyebrow">PRIVATE OWNER ACCESS</div><h1>Business Manager</h1>
+    <p>Sign in to manage your clients, projects and finances.</p>
+    <form id="loginForm"><label>Email address<input id="loginEmail" type="email" autocomplete="username" required placeholder="you@example.com"></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></label><button class="primary-btn" type="submit">Sign in <span>↗</span></button><div id="loginError" class="form-error" role="alert"></div></form>
+    <a class="back-link" href="../">← Back to AKNOVA website</a>
+  </div>
+</div>
+<div id="app" class="app hidden">
+<aside class="sidebar">
+  <a href="../" class="side-brand"><img src="../assets/aknova-wordmark-white.svg" alt="AKNOVA"></a>
+  <div class="side-caption">WORKSPACE</div>
+  <nav id="sideNav">
+    <button class="nav-item active" data-page="overview"><span>◫</span> Overview</button>
+    <button class="nav-item" data-page="projects"><span>▦</span> Projects</button>
+    <button class="nav-item" data-page="clients"><span>♙</span> Clients</button>
+    <button class="nav-item" data-page="invoices"><span>▤</span> Invoices</button>
+    <button class="nav-item" data-page="payments"><span>₹</span> Payments & receipts</button>
+    <button class="nav-item" data-page="expenses"><span>↗</span> Expenses</button>
+    <button class="nav-item" data-page="reports"><span>▥</span> Reports</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="owner-chip"><div class="avatar">A</div><div><b>Owner account</b><small id="ownerEmail">Signed in</small></div></div><button id="logoutBtn" class="logout-btn">↪ Sign out</button></div>
+</aside>
+<main class="main">
+  <header class="topbar"><div><div class="eyebrow">AKNOVA DIGITAL / PRIVATE WORKSPACE</div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><span class="secure-pill">● Secure workspace</span><button class="mobile-menu" id="mobileMenu">☰</button></div></header>
+  <section id="pageContent" class="content"></section>
+</main>
+</div>
+<div id="modalRoot"></div><div id="toast" class="toast" role="status"></div>
+</body></html>
