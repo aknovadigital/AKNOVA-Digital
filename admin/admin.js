@@ -9,19 +9,17 @@ function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function err(e){console.error(e);toast(e.message||'Something went wrong')}
 async function init(){
- if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase){$('loginError').textContent='Setup required: add your AKNOVA Supabase URL and anon key in admin/config.js.';return}
+ if(!cfg.apiBase||!window.supabase){$('loginError').textContent='Setup required: configure the Cloudflare Worker URL in admin/config.js.';return}
  db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
  const {data:{session}}=await db.auth.getSession();
  if(session)await enter(session.user);
- $('loginForm').addEventListener('submit',login);
+ $('accessLink').href=cfg.apiBase+'/'; $('loginError').textContent='Use the secure owner sign-in, then return here and select retry connection.'; $('retryAccess').addEventListener('click',async()=>{try{const r=await db.auth.getSession();if(r.data.session)await enter(r.data.session.user);else $('loginError').textContent='Access session not detected. Complete sign-in in the opened tab, then retry.'}catch(e){$('loginError').textContent=e.message}});
  $('logoutBtn').addEventListener('click',logout);
  $('sideNav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)showPage(b.dataset.page)});
  $('pageContent').addEventListener('click',handleAction);
 }
-async function login(e){e.preventDefault();$('loginError').textContent='';const {data,error}=await db.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error){$('loginError').textContent=error.message;return}await enter(data.user)}
+async function login(){const r=await db.auth.getSession();if(r.data.session)await enter(r.data.session.user)}
 async function enter(u){
- const {data:profile,error}=await db.from('profiles').select('id,display_name,role').eq('id',u.id).maybeSingle();
- if(error||!profile||profile.role!=='owner'){await db.auth.signOut();$('loginError').textContent='This account is not authorised for the AKNOVA owner dashboard.';return}
  user=u;$('ownerEmail').textContent=u.email||'Owner';$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');await loadAll();showPage('overview');
 }
 async function logout(){await db.auth.signOut();user=null;$('app').classList.add('hidden');$('loginScreen').classList.remove('hidden')}
