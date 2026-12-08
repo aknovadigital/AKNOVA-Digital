@@ -37,7 +37,7 @@ export default {
   const origin=corsOrigin(request,env);
   if(request.method==="OPTIONS") return new Response(null,{status:204,headers:{"access-control-allow-origin":origin,"access-control-allow-credentials":"true","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"Content-Type","access-control-max-age":"86400","vary":"Origin"}});
   const url=new URL(request.url);
-  if(!url.pathname.startsWith("/api/")) return json({error:"Not found"},404,origin);
+  if(url.pathname==="/" && request.method==="GET") return json({service:"AKNOVA Business API",status:"ready"},200,origin);\n  if(!url.pathname.startsWith("/api/")) return json({error:"Not found"},404,origin);
   try {
    const owner=await identity(request,env);
    if(url.pathname==="/api/me" && request.method==="GET") return json({email:owner.email,name:owner.name},200,origin);
