@@ -1,25 +1,34 @@
-# AKNOVA Business Manager
+# AKNOVA Business Manager — Cloudflare edition
 
-Private owner-only admin workspace for the AKNOVA Digital website.
+The public website in the repository root is unchanged. The private admin UI is at `/admin/`; its data API runs on Cloudflare Workers + D1 and is protected by Cloudflare Access.
 
-## Current setup
-- Public AKNOVA website remains in the repository root.
-- Admin route: `/admin/`
-- Supabase JS v2 is loaded from CDN.
-- Database schema and Row Level Security policies: `schema.sql`
-- Browser configuration template: `config.example.js`
+## Architecture
+- GitHub Pages: existing public AKNOVA website and static admin UI.
+- Cloudflare Worker: private JSON API (`worker/src/index.js`).
+- Cloudflare D1: clients, projects, payments, expenses and invoices.
+- Cloudflare Access: owner email allowlist. The Worker independently verifies the Access JWT signature, audience and exact owner email.
 
-## Required setup before login works
-1. Create a **new Supabase project dedicated to AKNOVA**. Do not reuse any client's project.
-2. In the new project's SQL Editor, run `schema.sql`.
-3. Create the owner login in Supabase Authentication using your private owner email and a strong password.
-4. In SQL Editor, insert the Auth user's UUID into the owner profile:
-   `insert into public.profiles (id, display_name, role) values ('AUTH-USER-UUID', 'AKNOVA Owner', 'owner');`
-5. Copy `config.example.js` to `config.js`, then add the project's Project URL and anon/publishable key.
-6. Commit `config.js` only if you accept it being public: the anon key is designed for browser use, but all access must remain protected by RLS. Never add a service_role/secret key.
-7. Once the owner login works, disable public signups in Supabase Authentication settings.
+## Deploy
+1. From `worker/`, run `npm install`.
+2. Create D1: `npx wrangler d1 create aknova-business`.
+3. Put the returned database_id into `worker/wrangler.toml`.
+4. Apply schema: `npx wrangler d1 execute aknova-business --remote --file=./schema.sql`.
+5. Deploy: `npx wrangler deploy`.
+6. In Worker Settings > Variables and Secrets set:
+   - `ACCESS_TEAM_DOMAIN`: your Cloudflare Access team hostname, e.g. `your-team.cloudflareaccess.com` (hostname only).
+   - `ACCESS_AUD`: the Access application's AUD tag.
+   - `OWNER_EMAIL`: exact authorised owner email.
+   - `ALLOWED_ORIGINS`: exact browser origin hosting the admin page, e.g. `https://aknovadigital.github.io`.
+7. In Cloudflare Zero Trust > Access > Applications, create a Self-hosted application for the Worker hostname (protect the whole hostname). Add an Allow policy for only the owner email. Require MFA. The API also checks the owner email itself.
+8. Copy `admin/config.example.js` to `admin/config.js` locally and set `apiBase` to the protected Worker URL. The `config.js` file is git-ignored. Do not commit environment-specific configuration.
+9. Push the admin static files to the branch deployed for GitHub Pages, then visit `/admin/`. Open secure sign-in, authenticate via Cloudflare Access, return to the admin tab and retry.
 
-## Financial / invoice notes
-- Cash, UPI and bank payments are supported.
-- Invoice tax settings are intentionally configurable; GST should not be charged or displayed as collected unless AKNOVA is registered and the applicable details are configured.
-- Keep source bills and payment evidence for accounting records.
+## Notes
+- Do not put D1 credentials, Access secrets or any private Worker secret in browser JavaScript.
+- Cash, UPI and bank payments are supported. Payment creation returns a unique receipt number.
+- Invoices are non-GST by default. GST is not calculated or represented as charged. Configure GST only after registration and appropriate professional confirmation.
+- The current interface supports adding and listing records and printing invoices/receipts. Editing/deleting and richer invoice line items are later enhancements.
+- The existing public homepage file has not been changed.
+
+## Local development
+`cd worker && npm install && npx wrangler dev`. For real authentication, test against the deployed Access-protected hostname.
