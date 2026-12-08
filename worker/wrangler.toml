@@ -5,4 +5,4 @@ compatibility_date = "2026-12-08"
 [[d1_databases]]
 binding = "DB"
 database_name = "aknova-business"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "b34837f0-fb1a-4a64-9c09-b3d3e891f017"
