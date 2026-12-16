@@ -1,3 +1,29 @@
+function playIntro(){
+  const intro=document.querySelector('.intro')
+  const key='aknova-blueprint'
+  if(location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  try{
+    if(sessionStorage.getItem(key)) return
+    sessionStorage.setItem(key,'1')
+  }catch{ /* Storage can be disabled in private browsing. */ }
+  const count=intro.querySelector('output')
+  const start=performance.now()
+  intro.classList.add('play')
+  function tick(now){
+    const t=Math.min(1,Math.max(0,(now-start)/1440))
+    const progress=1-(1-t)**1.45
+    intro.style.setProperty('--fraction',progress)
+    count.textContent=String(Math.floor(100*progress)).padStart(3,'0')+'%'
+    if(t<1 && intro.isConnected) requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
+  const dismiss=()=>intro.remove()
+  intro.onclick=dismiss
+  addEventListener('keydown',dismiss,{once:true})
+  setTimeout(dismiss,2400)
+}
+playIntro()
+
 const slider=document.querySelector('.land input')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const cases=[...document.querySelectorAll('.case')]
@@ -92,7 +118,6 @@ function updateStages(height){
 }
 render()
 document.fonts.ready.then(schedule)
-if(location.hash) $('.intro').remove()
 const pointer=$('.pointer')
 document.addEventListener('pointermove',e=>{
   if(e.pointerType!=='mouse'||reduced.matches)return

@@ -134,14 +134,6 @@ button,input,textarea,select{font:inherit;color:inherit}
 button,select{cursor:pointer}
 button{background:none;border:1px solid #ffffff55;border-radius:30px;padding:10px 16px}
 button:hover,button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
-.intro{position:fixed;inset:0;z-index:30;background:#07172e;display:grid;place-items:center;pointer-events:none;animation:exit .38s 1.12s forwards}
-.intro img{grid-area:1/1;width:min(65vw,540px);animation:unveil .55s .44s both}
-.intro img:first-child{width:106px;animation:flash .48s forwards}
-.intro:after{content:"";position:absolute;width:5px;height:22%;box-shadow:0 0 45px 12px #e4b44e;background:#fff3cf;animation:sweep .55s .44s both}
-@keyframes sweep{from{left:16%;opacity:0}50%{opacity:1}to{left:84%;opacity:0}}
-@keyframes flash{to{opacity:0;scale:1.24}}
-@keyframes unveil{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes exit{to{opacity:0;visibility:hidden}}
 .pointer{display:none;position:fixed;pointer-events:none;z-index:20;background:var(--gold);color:#07172e;font-size:14px;border-radius:30px;padding:5px;transform:translate(-50%,-50%)}
 .pointer.project{padding:13px 20px}
 @media(hover:hover) and (pointer:fine){.pointer.active{display:block}.scene{cursor:none}}
@@ -214,3 +206,28 @@ footer h2{font-size:9vw}
 .banquet .light{background:radial-gradient(circle at 75% 38%,#ffbd6077,transparent 9%),radial-gradient(circle at 59% 24%,#ffcc7377,transparent 6%),radial-gradient(circle at 88% 54%,#fff3c288,transparent 5%);transform:translateY(calc(15% - 24% * var(--p)))}
 @media(prefers-reduced-motion:reduce){.light{display:none}}
 @media(max-width:420px){#layout{flex-wrap:wrap;font-size:13px}}
+
+/* Golden blueprint */
+.intro{display:none}
+.intro.play{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:radial-gradient(ellipse at center,#122f50,#07172e 65%);overflow:hidden;animation:curtains .55s 1.8s cubic-bezier(.72,0,.22,1) both}
+.intro:before{content:"";position:absolute;inset:0;background:linear-gradient(#efcc8010 1px,transparent 1px),linear-gradient(90deg,#efcc8010 1px,transparent 1px);background-size:48px 48px;background-position:center;mask-image:radial-gradient(ellipse,black,transparent 78%)}
+.draft{display:grid;justify-items:center;gap:4vh;animation:recede .28s 1.56s both}
+.seal{width:min(32vw,23vh,174px);aspect-ratio:1;position:relative;outline:1px solid #e4b44e30}
+.seal:before,.seal:after{content:"";position:absolute;inset:-35% 50%;width:1px;background:#e4b44e45}
+.seal:after{rotate:90deg}
+.seal svg,.seal img{position:absolute;inset:0;width:100%;z-index:1}
+.seal svg *{fill:none;stroke:var(--gold);stroke-width:5;stroke-dasharray:1;animation:trace .85s ease-out both}
+.seal img{animation:fillmark .42s .54s both}
+.signature{position:relative;width:min(70vw,52vh,430px);animation:write .65s .66s both}
+.signature img{width:100%;display:block}
+.signature:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 32%,#ffd06b 50%,transparent 68%);mask:url(assets/aknova-wordmark-white.svg) center/contain no-repeat;background-size:300% 100%;animation:glint .85s .75s both}
+.meter{position:absolute;bottom:9%;display:flex;align-items:center;width:min(78vw,560px);gap:24px;color:var(--gold);font:14px monospace;letter-spacing:.1em;animation:recede .25s 1.57s both}
+.meter b{height:1px;background:#ffffff26;flex:1}
+.meter b:after{content:"";display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(var(--fraction,0));box-shadow:0 0 10px #e4b44e}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fillmark{from{opacity:0}}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes glint{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes recede{to{opacity:0;scale:.96}}
+@keyframes curtains{from{clip-path:polygon(0 0,50% 0,50% 100%,50% 100%,50% 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,0 100%,100% 100%,100% 0,100% 0,100% 100%,0 100%);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.intro.play{display:none}}
