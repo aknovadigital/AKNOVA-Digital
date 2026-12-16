@@ -1,53 +1,42 @@
-const deck=document.querySelector('.deck')
-const caption=document.querySelector('.controls strong')
-const [previous,toggle,next]=document.querySelectorAll('.controls button')
-const projects=[...document.querySelectorAll('.project')]
-const cards=projects.map(project=>{
-  const link=document.createElement('a')
-  link.href=project.href
-  link.target='_blank'
-  link.rel='noopener'
-  const img=project.querySelector('img').cloneNode()
-  img.loading='eager'
-  link.append(img)
-  deck.append(link)
-  return link
-})
-let current=0, timer
-function show(step){
-  current=(current+step+cards.length)%cards.length
-  cards.forEach((card,i)=>{
-    card.dataset.layer=(i-current+cards.length)%cards.length
-    card.inert=i!==current
-  })
-  const number=document.createElement('small')
-  number.textContent='0'+(current+1)+' / 0'+cards.length
-  caption.replaceChildren(number,projects[current].querySelector('h3').textContent.trim())
-}
+const slider=document.querySelector('.land input')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-let paused=reduced.matches
-function playback(stop){
-  paused=stop
-  clearInterval(timer)
-  document.body.classList.toggle('still',paused)
-  toggle.setAttribute('aria-label',paused?'Play animation':'Pause animation')
-  caption.setAttribute('aria-live',paused?'polite':'off')
-  if(!paused) timer=setInterval(()=>{
-    if(!document.hidden && !deck.matches(':hover,:focus-within')) show(1)
-  },5500)
+const cases=[...document.querySelectorAll('.case')]
+let manual=false
+function compare(value){
+  slider.parentNode.style.setProperty('--cut',value+'%')
 }
-toggle.onclick=()=>playback(!paused)
-previous.onclick=()=>{show(-1);playback(true)}
-next.onclick=()=>{show(1);playback(true)}
-reduced.onchange=()=>playback(reduced.matches)
-show(0)
-playback(paused)
+slider.oninput=()=>{
+  manual=true
+  compare(slider.value)
+}
+let pending=false
+function render(){
+  pending=false
+  if(!manual){
+    slider.value=reduced.matches?65:Math.min(100,65+scrollY/7)
+    compare(slider.value)
+  }
+  const height=innerHeight
+  for(const item of cases){
+    const top=item.getBoundingClientRect().top
+    const remaining=reduced.matches?0:Math.max(0,Math.min(1,(top/height-.28)/.69))
+    item.style.setProperty('--left',remaining*remaining)
+  }
+}
+function schedule(){
+  if(!pending) requestAnimationFrame(render)
+  pending=true
+}
+addEventListener('scroll',schedule,{passive:true})
+addEventListener('resize',schedule)
+reduced.onchange=schedule
+render()
 const sky=document.createElement('div')
 sky.className='sky'
 sky.setAttribute('aria-hidden','true')
 for(let i=0;i<105;i++){
   const star=document.createElement('b')
-  star.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-delay:-'+Math.random()*6+'s'
+  star.style.cssText="left:"+Math.random()*100+"%;top:"+Math.random()*100+"%"
   sky.append(star)
 }
 document.body.prepend(sky)
@@ -60,4 +49,4 @@ const reveal=new IntersectionObserver(entries=>{
     }
   }
 })
-document.querySelectorAll('.project,.split>div,footer h2,section h2').forEach(el=>reveal.observe(el))
+document.querySelectorAll('.case h3,.split>div,footer h2,section h2').forEach(el=>reveal.observe(el))
