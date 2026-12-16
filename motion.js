@@ -26,11 +26,14 @@ function render(){
     compare(slider.value)
   }
   const height=innerHeight
+  updateStages(height)
   for(const item of cases){
     const top=item.getBoundingClientRect().top
     const scene=item.querySelector('.scene')
     const box=scene.getBoundingClientRect()
-    const t=clamp((height*.86-box.top)/(height*.42+box.height*.42))
+    if(scene.dataset.scroll!==String(scrollY)){scene.style.removeProperty("--p");scene.dataset.scroll=scrollY}
+    const chapter=item.parentElement.getBoundingClientRect()
+    const t=clamp((height*.42-chapter.top)/(height*.84+Math.max(0,chapter.height-height)))
     if(reduced.matches) scene.style.removeProperty('--p')
     scene.style.setProperty('--progress',reduced.matches?1:t*t*(3-2*t))
     const remaining=reduced.matches?0:Math.max(0,Math.min(1,(top/height-.28)/.69))
@@ -44,7 +47,6 @@ function schedule(){
 addEventListener('scroll',schedule,{passive:true})
 addEventListener('resize',schedule)
 reduced.onchange=schedule
-render()
 const sky=document.createElement('div')
 sky.className='sky'
 sky.setAttribute('aria-hidden','true')
@@ -64,3 +66,107 @@ const reveal=new IntersectionObserver(entries=>{
   }
 })
 document.querySelectorAll('.case h3,.split>div,footer h2,section h2').forEach(el=>reveal.observe(el))
+
+const $=selector=>document.querySelector(selector)
+const sample=$('.sample')
+const stages=['Wireframe','Typography','Colours','Images','Launch'].map((label,index)=>{
+  const button=document.createElement('button')
+  button.textContent=label
+  button.onclick=()=>setStage(index)
+  $('.steps').append(button)
+  return button
+})
+function setStage(index){
+  sample.dataset.step=index
+  stages.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
+}
+let lastStage
+function updateStages(height){
+  const rect=$('#build').getBoundingClientRect()
+  const stage=reduced.matches||rect.height<=height?4:Math.round(4*clamp(-rect.top/(rect.height-height)))
+  if(stage!==lastStage) setStage(stage)
+  lastStage=stage
+  const mark=$('.closing')
+  const distance=mark.getBoundingClientRect().top
+  mark.style.setProperty('--mask',reduced.matches?'0%':100*clamp((distance-height+mark.offsetHeight)/mark.offsetHeight)+'%')
+}
+render()
+document.fonts.ready.then(schedule)
+if(location.hash) $('.intro').remove()
+const pointer=$('.pointer')
+document.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||reduced.matches)return
+  const link=e.target.closest('.scene')
+  const button=e.target.closest('button,.pill')
+  const rect=button?.getBoundingClientRect()
+  pointer.classList.add('active')
+  pointer.classList.toggle('project',!!link)
+  pointer.textContent=link?'View project ↗':''
+  pointer.style.left=(button?e.clientX*.8+(rect.left+rect.width/2)*.2:e.clientX)+'px'
+  pointer.style.top=(button?e.clientY*.8+(rect.top+rect.height/2)*.2:e.clientY)+'px'
+})
+document.documentElement.onpointerleave=()=>pointer.classList.remove('active')
+
+for(const detail of document.querySelectorAll('details')){
+  detail.name='services'
+  detail.querySelector('summary').onpointerenter=e=>{
+    if(e.pointerType==='mouse')detail.open=true
+  }
+  detail.querySelector('summary').onclick=e=>{
+    if(e.detail && matchMedia('(hover:hover)').matches){
+      e.preventDefault()
+      detail.open=true
+    }
+  }
+  detail.ontoggle=schedule
+}
+$('#size').onclick=e=>e.target.textContent=$('#layout').classList.toggle('mobile')?'Show desktop':'Show mobile'
+let quantity=1
+function cart(change){
+  quantity=Math.max(0,quantity+change)
+  $('#total').textContent=quantity+' · ₹'+quantity*450
+  $('#minus').disabled=!quantity
+}
+$('#plus').onclick=()=>cart(1)
+$('#minus').onclick=()=>cart(-1)
+$('#lead').onchange=e=>$('progress').value=e.target.selectedIndex+1
+$('#theme').onclick=e=>e.target.textContent=$('#design').classList.toggle('fresh')?'Original design':'Refresh design'
+
+const form=$('#enquiry')
+const fields=[...form.querySelectorAll('label')]
+let step=0
+function displayStep(){
+  fields.forEach((field,i)=>{
+    field.hidden=i!==step
+    field.control.disabled=field.hidden
+  })
+  $('#count').textContent='Step '+(step+1)+' of 4'
+  $('#back').hidden=step===0
+  $('#next').textContent=step===3?'Review in WhatsApp ↗':'Continue →'
+  schedule()
+}
+displayStep()
+$('#back').onclick=()=>{
+  step--
+  displayStep()
+  fields[step].control.focus()
+}
+form.oninput=e=>e.target.setCustomValidity('')
+form.onsubmit=e=>{
+  const input=fields[step].control
+  if(!input.value.trim()){
+    e.preventDefault()
+    input.setCustomValidity('Please enter a response.')
+    input.reportValidity()
+    return
+  }
+  if(step<3){
+    e.preventDefault()
+    step++
+    displayStep()
+    fields[step].control.focus()
+    return
+  }
+  const labels=['Business','Project','Budget','Timeline']
+  form.elements.text.value='Hello AKNOVA Digital, I’d like to discuss a website project.\n'+fields.map((field,i)=>labels[i]+': '+field.control.value.trim()).join('\n')
+}

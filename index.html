@@ -6,14 +6,16 @@
 <title>AKNOVA Digital — Independent web studio in Surat</title>
 <meta name="description" content="Explore websites, online stores and custom business tools designed and developed by AKNOVA Digital in Surat, India.">
 <link rel="icon" href="assets/aknova-symbol.webp">
-<link rel="stylesheet" href="style.css?v=6">
-<script defer src="motion.js?v=6"></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script defer src="motion.js?v=7"></script>
 </head>
 <body id="home">
+<div class="intro" aria-hidden="true"><img src="assets/aknova-symbol.webp" alt=""><img src="assets/aknova-wordmark-white.svg" alt=""></div>
+<div class="pointer" aria-hidden="true"></div>
 <header>
 <a class="brand" href="#home"><img src="assets/aknova-wordmark-white.svg" alt="AKNOVA Digital"></a>
 <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#studio">Studio</a></nav>
-<a class="pill" href="#contact">Let's talk <span><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20L20 4M5 4H20V19"/></svg></span></a>
+<a class="pill" href="#brief">Let's talk <span><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20L20 4M5 4H20V19"/></svg></span></a>
 </header>
 <main>
 <section class="hero">
@@ -45,48 +47,57 @@
 <small>Drag to compare design and wireframe</small>
 </div>
 </section>
+<section id="build">
+<div class="bench">
+<div><small>From concept to launch</small><h2>Watch it<br><em>take shape.</em></h2>
+<div class="steps" aria-label="Design stages"></div></div>
+<div class="sample" data-step="0">
+<div class="mast">CASA &nbsp; / &nbsp; GOA <b>☰</b></div>
+<div class="villa-copy">A quieter<br><i>side of Goa.</i></div>
+<a href="#work">Discover homes ↓</a>
+</div></div></section>
 <section id="work">
 <h2>Portfolio<sup>(04)</sup></h2>
-<article class="case">
+<div class="chapter"><article class="case">
 <a class="scene villa" aria-label="Visit Dream Space" href="https://dreamspaceestate.in/" target="_blank" rel="noopener">
 <img src="assets/films/1.webp" alt="" loading="lazy">
 <img src="assets/films/3.webp" alt="" loading="lazy">
-</a>
+<span class="light" aria-hidden="true"></span></a>
 <div><small>01 / Real estate · Goa</small><h3>Dream Space</h3><p>A property search site with separate portals for brokers and administrators to submit, approve and share listings.</p>
 <nav><a href="https://dreamspaceestate.in/" target="_blank" rel="noopener">Visit website ↗</a></nav></div>
-</article>
-<article class="case">
+</article></div>
+<div class="chapter"><article class="case">
 <a class="scene track" aria-label="Visit MG Select Krishna" href="https://mgselectkrishna.com/" target="_blank" rel="noopener">
 <img src="assets/films/4.webp" alt="" loading="lazy">
 <img src="assets/films/5.webp" alt="" loading="lazy">
-</a>
+<span class="light" aria-hidden="true"></span></a>
 <div><small>02 / Automotive · Chandigarh</small><h3>MG Select Krishna</h3><p>A full-screen showroom that uses a photographic slideshow to introduce the Cyberster and M9.</p>
 <nav><a href="https://mgselectkrishna.com/" target="_blank" rel="noopener">Visit website ↗</a></nav></div>
-</article>
-<article class="case">
+</article></div>
+<div class="chapter"><article class="case">
 <a class="scene dining" aria-label="Visit Brar Dhaba" href="https://brardhaba.com/" target="_blank" rel="noopener">
 <img src="assets/films/6.webp" alt="" loading="lazy">
 <img src="assets/films/7.webp" alt="" loading="lazy">
-</a>
+<span class="light" aria-hidden="true"></span></a>
 <div><small>03 / Restaurant · Mohali</small><h3>Brar Dhaba</h3><p>A guide to the unlimited buffet, with pricing, directions to both locations and the story behind the restaurant.</p>
 <nav><a href="https://brardhaba.com/" target="_blank" rel="noopener">Visit website ↗</a></nav></div>
-</article>
-<article class="case">
+</article></div>
+<div class="chapter"><article class="case">
 <a class="scene banquet" aria-label="Visit Brar Caterers" href="https://brarcaterers.in/" target="_blank" rel="noopener">
 <img src="assets/films/12.webp" alt="" loading="lazy">
 <img src="assets/films/8.webp" alt="" loading="lazy">
-</a>
+<span class="light" aria-hidden="true"></span></a>
 <div><small>04 / Event catering · Mohali</small><h3>Brar Caterers</h3><p>Hosts can browse cuisines and event photography, then plan a wedding or party menu over WhatsApp.</p>
 <nav><a href="https://brarcaterers.in/" target="_blank" rel="noopener">Visit website ↗</a></nav></div>
-</article>
+</article></div>
 </section>
 <section id="services" class="split">
 <h2>Services<span>.</span></h2>
 <div>
-<details open><summary>Business websites</summary><p>We organise your content around the questions customers ask, from what you offer to how they can get in touch.</p></details>
-<details><summary>Online stores</summary><p>Product collections, mobile shopping and checkout flows designed around the way your customers buy.</p></details>
-<details><summary>Custom CRM &amp; portals</summary><p>Manage leads, listings and approvals with dashboards tailored to the roles on your team.</p></details>
-<details><summary>Website redesign</summary><p>We review the current site, simplify navigation and rebuild key pages for speed and accessibility.</p></details>
+<details open><summary>Business websites</summary><p>We organise your content around the questions customers ask, from what you offer to how they can get in touch.</p><div class="mini"><button type="button" id="size">Show mobile</button><div id="layout"><b>Studio</b><span>Our work</span><span>Contact</span></div></div></details>
+<details><summary>Online stores</summary><p>Product collections, mobile shopping and checkout flows designed around the way your customers buy.</p><div class="mini">Studio journal · ₹450 <button id="minus" aria-label="Remove one journal">−</button> <output id="total">1 · ₹450</output> <button id="plus" aria-label="Add one journal">+</button></div></details>
+<details><summary>Custom CRM &amp; portals</summary><p>Manage leads, listings and approvals with dashboards tailored to the roles on your team.</p><div class="mini"><label>Sample lead · Villa enquiry <select id="lead"><option>New</option><option>Contacted</option><option>Qualified</option></select></label><progress max="3" value="1"></progress></div></details>
+<details><summary>Website redesign</summary><p>We review the current site, simplify navigation and rebuild key pages for speed and accessibility.</p><div class="mini"><button id="theme">Refresh design</button><div id="design">Coastal stays</div></div></details>
 </div>
 </section>
 <section id="studio" class="split">
@@ -95,10 +106,23 @@
 <p>AKNOVA Digital is an independent web studio. We work with businesses across India, from property teams in Goa to family restaurants in Punjab.</p>
 <p>We start by mapping what visitors need to do. Then we design the screens, build the site and test the complete journey on phones and desktops before launch.</p></div>
 </section>
+<section id="brief" class="split">
+<div><small>Project enquiry</small><h2>Let’s talk<span>.</span></h2><p>Build a short brief in four steps. You can review your message in WhatsApp before sending it.</p></div>
+<form id="enquiry" target="_blank" action="https://wa.me/919374020304" rel="noopener">
+<input type="hidden" name="text">
+<small id="count" aria-live="polite"></small>
+<label>What does your business do?<input required maxlength="120" placeholder="e.g. Boutique hotel in Goa"></label>
+<label>What would you like us to build?<textarea required maxlength="600" placeholder="Tell us about the website and features you need."></textarea></label>
+<label>What budget do you have in mind?<input required maxlength="80" placeholder="An estimate or “undecided”"></label>
+<label>When would you like to launch?<input required maxlength="80" placeholder="A date or “flexible”"></label>
+<div><button type="button" id="back">Back</button><button class="pill primary" id="next">Continue →</button></div>
+</form></section>
 </main>
 <footer id="contact">
-<small><i></i> Start a project</small>
-<h2><a href="https://wa.me/919374020304">Let's talk <span><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20L20 4M5 4H20V19"/></svg></span></a></h2>
+<small><i></i> AKNOVA Digital</small>
+<h2>Your business deserves<br>a better <em>digital presence.</em></h2>
+<a class="pill" href="#brief">Start a project ↑</a>
+<img class="closing" src="assets/aknova-wordmark-white.svg" alt="AKNOVA">
 <div><a href="mailto:aknova.digital@gmail.com">aknova.digital@gmail.com</a>
 <a href="tel:+919374020304">+91 93740 20304</a>
 <a href="https://www.instagram.com/aknova.digital_surat/">Instagram <svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20L20 4M5 4H20V19"/></svg></a>
