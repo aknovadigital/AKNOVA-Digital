@@ -3,7 +3,7 @@
 body{margin:auto;width:89%;max-width:1520px}
 a{color:inherit;text-decoration:none}
 header,nav,.pill,footer div,.brand{display:flex;align-items:center}
-header,footer div:not(.orbit){justify-content:space-between;font-size:15px}
+header,footer div{justify-content:space-between;font-size:15px}
 header{height:92px;border-bottom:var(--line)}
 .brand img{width:172px}
 nav{gap:44px}
@@ -22,9 +22,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.065em;margin:0}
 h1{font-size:min(9vw,155px);line-height:.93;margin:34px 0 26px}
 p{color:#bdc7d6;line-height:1.55;font-size:18px;max-width:48ch}
 .hero p{max-width:42ch;margin:0 0 34px}
-.art{position:absolute;width:51%;right:-4%;aspect-ratio:1;touch-action:pan-y;background:radial-gradient(closest-side,#e4b44e14,transparent)}
-canvas{width:100%;height:100%}
-button{position:absolute;bottom:5%;right:8%;border:1px solid #ffffff50;color:white;background:#0d2342;border-radius:50%;width:38px;height:38px;cursor:pointer}
+button{font-size:18px;border:1px solid #ffffff50;color:white;background:#0d2342;border-radius:50%;width:38px;height:38px;cursor:pointer}
 button:hover{border-color:var(--gold)}
 section:not(.hero),footer{border-top:var(--line);padding:70px 0 96px}
 h2{font-size:clamp(45px,5vw,88px);line-height:1}
@@ -45,7 +43,7 @@ details[open] summary:after{content:'−'}
 details{padding:24px 0;border-bottom:var(--line)}
 details:first-child{padding-top:0}
 footer h2{font-size:min(13vw,210px);margin:35px 0 60px}
-footer div:not(.orbit){gap:22px;flex-wrap:wrap}
+footer div{gap:22px;flex-wrap:wrap}
 footer .credits{border-top:var(--line);margin-top:60px;padding-top:28px;justify-content:start;color:#aaa}
 footer .credits a{margin-left:auto}
 #contact{padding-bottom:32px}
@@ -57,63 +55,66 @@ nav{order:3;width:100%;justify-content:center}
 .hero{display:block;padding:54px 0 0}
 h1{font-size:15vw;margin:25px 0}
 p{font-size:16px}
-.art{position:relative;width:min(100%,450px);margin:auto;right:auto}
-button{right:0}
 .grid,.split{grid-template-columns:100%;gap:38px}
 section:not(.hero),footer{padding:46px 0}
-footer div:not(.orbit){font-size:14px}
+footer div{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 svg{vertical-align:middle}
 sup{margin-left:12px}
-button:before{content:'';display:block;margin:auto;width:5px;height:12px;border-inline:3px solid}
+.toggle:before{content:'';display:block;margin:auto;width:5px;height:12px;border-inline:3px solid}
 button[aria-label^="Play"]:before{width:0;height:0;border:7px solid transparent;border-right:none;border-left:11px solid white}
 @media(max-width:370px){.brand img{width:116px}.pill{gap:14px;padding:12px 16px}nav{gap:24px}}
 
 /* Night sky */
 body{isolation:isolate;overflow-x:clip}
 .sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 76% 38%,#0d2342,transparent 68%);pointer-events:none}
-.sky b,.orbit b:before{position:absolute;background:var(--gold);border-radius:50%}
+.sky b{position:absolute;background:var(--gold);border-radius:50%}
 .sky b{width:2px;height:2px;animation:twinkle 6s ease-in-out infinite}
 .sky b:nth-child(4n){background:#f5f2eb;width:1px;height:1px}
 .sky b:nth-child(13n){box-shadow:0 0 8px 1px #e4b44e99;width:3px;height:3px}
 @keyframes twinkle{0%,100%{opacity:.14}50%{opacity:.82}}
 em{font-family:Georgia,serif;letter-spacing:-.07em;color:#f5f2eb}
 .hero small,footer small{color:var(--gold)}
-.orbit{width:155px;aspect-ratio:1;position:relative;pointer-events:none;animation:revolve 42s linear infinite}
-.orbit b{position:absolute;inset:32% 0;border:1px solid #e4b44e80;border-radius:50%;transform:rotate(var(--angle))}
-.orbit b:first-child:before,.art .orbit b:before{content:"";width:7px;height:7px;top:50%;left:0;transform:translate(-50%,-50%);box-shadow:0 0 12px var(--gold)}
-@keyframes revolve{to{rotate:360deg}}
-.art .orbit{position:absolute;inset:1%;width:98%;z-index:-1;animation-duration:58s}
-.art{isolation:isolate}
-.art .orbit b{inset:19% 0;border-color:#e4b44e55}
-.art .orbit b:before{width:10px;height:10px}
 #work,footer,#studio{position:relative;isolation:isolate}
 #work:before,#studio:before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:#f5f2eb;z-index:-1}
 #work{color:#10213a;--gold:#936211}
 #work p,#work small{color:#47566a}
 #work h2{position:relative}
-#work .orbit{position:absolute;right:0;top:0;width:1em}
-#work .orbit b{border-color:#936211aa}
 .project div{border-radius:3px;box-shadow:0 10px 25px #10213a18}
 .project h3 span,nav a,summary{transition:transform .4s,color .4s}
 .project:hover h3 span,footer h2 a:hover svg{transform:translate(5px,-5px)}
 summary:hover{transform:translateX(6px);color:var(--gold)}
 details[open] p{animation:enter .45s ease-out}
-.split .orbit{margin-top:50px}
 #studio:before{background:#0d2342}
-#studio .orbit{animation-direction:reverse}
-#studio .orbit b{inset:41% 0}
-footer .orbit{position:absolute;right:6%;top:6%;width:min(26vw,340px);z-index:-1}
-footer .orbit b{border-color:#e4b44e66}
 footer h2 svg{transition:transform .4s}
 .arrived{animation:enter .85s ease-out backwards}
 .project:nth-child(even).arrived{animation-delay:.12s}
 .still *{animation:none!important;transition:none!important}
 @media(max-width:800px){
 .split h2{display:flex;align-items:center}
-.split .orbit{margin:0 0 0 auto;width:65px}
-#work .orbit{display:none}
-footer .orbit{top:8%;right:0}
 .hero{padding-bottom:26px}
+}
+
+.hero{display:grid;grid-template-columns:47% 50%;gap:3%}
+h1{font-size:min(8.3vw,142px)}
+.hero p{width:94%}
+.showcase{min-width:0;padding-top:38px}
+.deck{position:relative;aspect-ratio:1.6;isolation:isolate}
+.deck a{position:absolute;inset:0;border:1px solid #ffffff50;border-radius:12px;overflow:hidden;box-shadow:0 15px 38px #020b1f66;transition:transform .85s cubic-bezier(.2,.75,.15,1),opacity .6s;transform-origin:top center}
+.deck img{width:100%;height:100%;object-fit:cover}
+.deck [data-layer="0"]{z-index:3}
+.deck [data-layer="1"]{z-index:2;transform:translateY(-5%) scale(.94);filter:brightness(.78)}
+.deck [data-layer="2"]{z-index:1;transform:translateY(-10%) scale(.88);filter:brightness(.55)}
+.deck [data-layer="3"]{opacity:0;transform:translateY(12%) rotate(4deg);z-index:4}
+.controls{display:flex;align-items:center;gap:9px;margin-top:26px}
+.controls strong{margin-right:auto;font-weight:500;font-size:clamp(15px,1.4vw,24px)}
+.controls small{color:var(--gold);margin-right:16px}
+.controls button{flex:none}
+@media(max-width:800px){
+.hero{display:block;padding-bottom:45px}
+h1{font-size:15vw}
+.showcase{margin-top:26px}
+.controls small{display:block;margin-bottom:4px}
+.controls{gap:5px;margin-top:18px}
 }
