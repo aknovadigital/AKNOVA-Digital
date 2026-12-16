@@ -9,6 +9,15 @@ slider.oninput=()=>{
   manual=true
   compare(slider.value)
 }
+const clamp=value=>Math.max(0,Math.min(1,value))
+for(const scene of document.querySelectorAll('.scene')){
+  scene.onpointermove=event=>{
+    if(reduced.matches || event.pointerType!=='mouse') return
+    const box=scene.getBoundingClientRect()
+    scene.style.setProperty('--p',clamp((event.clientX-box.left)/box.width))
+  }
+  scene.onpointerleave=()=>scene.style.removeProperty('--p')
+}
 let pending=false
 function render(){
   pending=false
@@ -19,6 +28,11 @@ function render(){
   const height=innerHeight
   for(const item of cases){
     const top=item.getBoundingClientRect().top
+    const scene=item.querySelector('.scene')
+    const box=scene.getBoundingClientRect()
+    const t=clamp((height*.86-box.top)/(height*.42+box.height*.42))
+    if(reduced.matches) scene.style.removeProperty('--p')
+    scene.style.setProperty('--progress',reduced.matches?1:t*t*(3-2*t))
     const remaining=reduced.matches?0:Math.max(0,Math.min(1,(top/height-.28)/.69))
     item.style.setProperty('--left',remaining*remaining)
   }
