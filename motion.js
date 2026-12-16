@@ -54,16 +54,12 @@ function render(){
   const height=innerHeight
   updateStages(height)
   for(const item of cases){
-    const top=item.getBoundingClientRect().top
     const scene=item.querySelector('.scene')
     const box=scene.getBoundingClientRect()
     if(scene.dataset.scroll!==String(scrollY)){scene.style.removeProperty("--p");scene.dataset.scroll=scrollY}
-    const chapter=item.parentElement.getBoundingClientRect()
-    const t=clamp((height*.42-chapter.top)/(height*.84+Math.max(0,chapter.height-height)))
+    const t=clamp((height*.94-box.top)/(height*.38+box.height*.15))
     if(reduced.matches) scene.style.removeProperty('--p')
     scene.style.setProperty('--progress',reduced.matches?1:t*t*(3-2*t))
-    const remaining=reduced.matches?0:Math.max(0,Math.min(1,(top/height-.28)/.69))
-    item.style.setProperty('--left',remaining*remaining)
   }
 }
 function schedule(){
@@ -132,7 +128,7 @@ document.addEventListener('pointermove',e=>{
 })
 document.documentElement.onpointerleave=()=>pointer.classList.remove('active')
 
-for(const detail of document.querySelectorAll('details')){
+for(const detail of document.querySelectorAll('#services details')){
   detail.name='services'
   detail.querySelector('summary').onpointerenter=e=>{
     if(e.pointerType==='mouse')detail.open=true
@@ -194,4 +190,23 @@ form.onsubmit=e=>{
   }
   const labels=['Business','Project','Budget','Timeline']
   form.elements.text.value='Hello AKNOVA Digital, I’d like to discuss a website project.\n'+fields.map((field,i)=>labels[i]+': '+field.control.value.trim()).join('\n')
+}
+
+const more=$('#more')
+$('#work sup').textContent='('+String(cases.length).padStart(2,'0')+')'
+if(cases.length>4){
+  more.hidden=false
+  function expandProjects(expanded){
+    for(const item of cases.slice(4)) item.hidden=!expanded
+    more.setAttribute('aria-expanded',expanded)
+    more.textContent=expanded?'Show fewer projects':'View all projects'
+    schedule()
+  }
+  expandProjects(false)
+  more.onclick=()=>{
+    const expand=more.getAttribute('aria-expanded')!=='true'
+    expandProjects(expand)
+    if(expand) cases[4].querySelector('a').focus()
+    else $('#work').scrollIntoView()
+  }
 }

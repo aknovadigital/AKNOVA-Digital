@@ -99,20 +99,11 @@ h1{font-size:min(8.3vw,142px)}
 .land b:after{content:"";position:absolute;left:50%;top:-500px;height:500px;box-shadow:0 542px white;width:2px;background:white;z-index:-1}
 .demo small{display:block;margin:24px auto 0;line-height:1.6}
 #work h2{margin-bottom:40px}
-.case{display:grid;grid-template-columns:1.35fr 1fr;gap:7%;align-items:center;border-top:1px solid #10213a30;padding:6vw 0}
-.case:nth-of-type(even){grid-template-columns:1fr 1.35fr}
-.case:nth-of-type(even) .scene{order:2}
-.case h3{margin-top:16px;font-size:clamp(34px,4vw,78px);line-height:1.02}
-.case nav{justify-content:flex-start;gap:22px;flex-wrap:wrap;font-size:15px}
-.case nav a{border-bottom:1px solid;padding:6px 0}
-.case>div{transform:translateY(calc(var(--left,0)*40px))}
 @media(max-width:800px){
 .hero{display:block;padding-bottom:45px}
 h1{font-size:15vw}
 .demo{margin-top:46px}
 .demo small{font-size:10px}
-.case,.case:nth-of-type(even){display:flex;flex-direction:column;align-items:stretch;gap:26px;padding:40px 0}
-.case:nth-of-type(even) .scene{order:0}
 }
 
 /* Paired frames share a scroll timeline. */
@@ -154,17 +145,6 @@ button:hover,button[aria-pressed=true]{color:var(--gold);border-color:var(--gold
 .villa-copy i{all:unset;font-style:italic}
 .sample a{background:#fff;color:#10213a;padding:12px 18px;align-self:start;font-size:14px}
 .sample:not([data-step="4"]) a{visibility:hidden}
-.chapter{height:146svh;margin-inline:calc(50% - 50vw);background:#07172e}
-#work{padding-bottom:0}
-.chapter .case{display:block;position:sticky;top:0;height:100svh;padding:0;border:0;isolation:isolate;overflow:hidden}
-.case .scene{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;z-index:-1}
-.case .scene:after{background:linear-gradient(0deg,#020d1ff5,transparent 77%),linear-gradient(90deg,#05132c77,transparent 80%)}
-.case .scene:before{bottom:0;left:0;width:100%;background:#e4b44e}
-.case>div{position:absolute;left:6vw;bottom:9%;width:min(88vw,850px);color:white;pointer-events:none}
-.case h3{font-size:clamp(46px,7vw,125px)}
-#work .case small{color:#ffe3a0}
-#work .case p{color:#f5f2eb;max-width:54ch}
-.case nav a{pointer-events:auto}
 .dining:after{box-shadow:inset 0 -80px 140px #a74b181f}
 .dining img,.banquet img{filter:saturate(1.1)}
 .track:after{box-shadow:inset 0 0 120px #03112955}
@@ -189,15 +169,13 @@ footer h2{font-size:min(7vw,108px)}
 .bench h2 em:before{content:" "}
 .steps button{font-size:12px;padding:8px}
 .sample{max-height:46svh}
-.case p{font-size:15px}
 footer h2{font-size:9vw}
 }
 @media(prefers-reduced-motion:reduce),(max-height:550px){
 .intro,.pointer.active{display:none}
 .scene{cursor:pointer}
-#build,.chapter{height:auto}
+#build{height:auto}
 .bench{height:auto;position:relative;padding:50px 0}
-.chapter .case{height:max(550px,85svh);position:relative}
 }
 .light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
 .villa .light{background:radial-gradient(ellipse at 80% 5%,#ffda9199,transparent 46%);opacity:var(--q)}
@@ -231,3 +209,22 @@ footer h2{font-size:9vw}
 @keyframes recede{to{opacity:0;scale:.96}}
 @keyframes curtains{from{clip-path:polygon(0 0,50% 0,50% 100%,50% 100%,50% 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,0 100%,100% 100%,100% 0,100% 0,100% 100%,0 100%);visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.intro.play{display:none}}
+
+.portfolio-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 2vw;align-items:start}
+.case small{display:block;margin:18px 0 9px;font-size:11px;letter-spacing:.05em;line-height:1.5}
+.case h3{font-size:clamp(22px,1.85vw,32px);line-height:1.13}
+.case nav{margin:13px 0;justify-content:start}
+.case nav a{font-size:14px;border-bottom:1px solid #936211;padding:5px 0}
+.case details{border-block:1px solid #10213a25;padding:12px 0}
+.case summary{font-size:14px;letter-spacing:0}
+.case p{font-size:15px;margin-bottom:0}
+#more{margin:32px auto 0;border-color:currentColor}
+#more:not([hidden]){display:block}
+@media(max-width:1000px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4vw}}
+@media(max-width:560px){
+.case h3{font-size:clamp(17px,4.6vw,23px)}
+.case small{font-size:10px;min-height:3em;letter-spacing:0;margin:12px 0 4px}
+.case nav{margin:7px 0}
+.case nav a,.case summary{font-size:13px}
+.case .scene{aspect-ratio:1.2}
+}
