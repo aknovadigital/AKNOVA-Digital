@@ -181,7 +181,7 @@ progress{display:block;accent-color:var(--gold);width:100%}
 #enquiry [hidden]{display:none}
 #next:hover{color:#07172e}
 footer h2{font-size:min(7vw,108px)}
-.closing{width:100%;display:block;margin:8vw 0;clip-path:inset(0 0 var(--mask,0%) 0)}
+.closing{width:min(100%,clamp(180px,22vw,320px));display:block;margin:clamp(36px,4vw,64px) 0;clip-path:inset(0 0 var(--mask,0%) 0)}
 @media(max-width:800px){
 .bench{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:35px}
 .bench h2{font-size:36px;margin:12px 0}
