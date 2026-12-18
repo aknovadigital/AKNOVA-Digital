@@ -119,6 +119,7 @@ h1{font-size:15vw}
 .dining img+img{transform:scale(calc(1.18 - .18 * var(--p)))}
 .banquet img:first-child{object-position:50% calc(45% + 25% * var(--p))}
 .banquet img+img{transform-origin:right center;transform:scale(calc(1 + .25 * var(--q))) translateY(calc(8% * var(--q)))}
+.scene img.site{object-position:left top}
 @media(prefers-reduced-motion:reduce){.scene:before{display:none}}
 
 button,input,textarea,select{font:inherit;color:inherit}
